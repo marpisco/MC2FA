@@ -4,6 +4,7 @@ import com.connorlinfoot.mc2fa.bukkit.MC2FA;
 import com.connorlinfoot.mc2fa.bukkit.events.PlayerStateChangeEvent;
 import com.connorlinfoot.mc2fa.bukkit.storage.FlatStorage;
 import com.connorlinfoot.mc2fa.bukkit.utils.ImageRenderer;
+import com.connorlinfoot.mc2fa.bukkit.utils.QRCodeGenerator;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -50,7 +51,12 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
         if (player.getInventory().firstEmpty() < 0) {
             // Just send a link, inventory is full!
             messageHandler.sendMessage(player, "&aPlease use the QR code given to setup two-factor authentication");
-            sendLinkedMessage(player, messageHandler.getMessage("&aPlease click here to open the QR code"), url.replaceAll("128x128", "256x256"));
+            try {
+                sendLinkedMessage(player, messageHandler.getMessage("&aPlease click here to open the QR code"), QRCodeGenerator.createDataUrl(url, 256));
+            } catch (IOException e) {
+                e.printStackTrace();
+                player.sendMessage(ChatColor.RED + "An error occurred while creating the QR code");
+            }
             messageHandler.sendMessage(player, "&aPlease validate by entering your key: /2fa <key>");
         } else {
             new BukkitRunnable() {
@@ -69,7 +75,7 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
                         if (player.getInventory().firstEmpty() < 0) {
                             // Send message instead!
                             messageHandler.sendMessage(player, "&aPlease use the QR code given to setup two-factor authentication");
-                            sendLinkedMessage(player, messageHandler.getMessage("&aPlease click here to open the QR code"), url.replaceAll("128x128", "256x256"));
+                            sendLinkedMessage(player, messageHandler.getMessage("&aPlease click here to open the QR code"), QRCodeGenerator.createDataUrl(url, 256));
                             messageHandler.sendMessage(player, "&aPlease validate by entering your key: /2fa <key>");
                         } else {
                             ItemStack itemStack0 = null;
