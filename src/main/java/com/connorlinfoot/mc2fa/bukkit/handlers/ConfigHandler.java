@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigHandler {
-    private String qrCodeURL = "https://www.google.com/chart?chs=128x128&cht=qr&chl=otpauth://totp/%%label%%?secret=%%key%%";
+    private String qrCodeURL = "otpauth://totp/%%label%%?secret=%%key%%";
     private String label = "%%name%%:MC2FA";
     private boolean debug = false;
     private boolean commandsDisabled = true;
@@ -73,10 +73,6 @@ public class ConfigHandler {
                 forced = Forced.valueOf(config.getString("Forced").toUpperCase());
             } catch (Exception ignored) {
             }
-        }
-
-        if (config.isSet("QR Code URL")) {
-            qrCodeURL = config.getString("QR Code URL");
         }
 
         if (config.isSet("OTP Label")) {
