@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.MapMeta;
 import org.bukkit.map.MapView;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -67,8 +68,21 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
                     try {
                         ImageRenderer renderer = new ImageRenderer(url);
                         view.addRenderer(renderer);
-                        ItemStack mapItem = new ItemStack(Material.MAP, 1, view.getId());
-                        ItemMeta mapMeta = mapItem.getItemMeta();
+                        ItemStack mapItem;
+                        ItemMeta mapMeta;
+                        try {
+                            mapItem = new ItemStack(Material.valueOf("FILLED_MAP"));
+                            mapMeta = mapItem.getItemMeta();
+                            MapMeta.class.getMethod("setMapView", MapView.class).invoke(mapMeta, view);
+                        } catch (ReflectiveOperationException | IllegalArgumentException e) {
+                            try {
+                                Number mapId = (Number) MapView.class.getMethod("getId").invoke(view);
+                                mapItem = new ItemStack(Material.MAP, 1, mapId.shortValue());
+                                mapMeta = mapItem.getItemMeta();
+                            } catch (ReflectiveOperationException legacyException) {
+                                throw new IOException("Unable to create map item", legacyException);
+                            }
+                        }
                         mapMeta.setDisplayName(ChatColor.GOLD + "QR Code");
                         mapItem.setItemMeta(mapMeta);
 
@@ -95,7 +109,7 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
                         player.sendMessage(ChatColor.RED + "An error occurred! Is the URL correct?");
                     }
                 }
-            }.runTaskAsynchronously(mc2FA);
+            }.runTask(mc2FA);
         }
     }
 
@@ -230,7 +244,13 @@ public class AuthHandler extends com.connorlinfoot.mc2fa.shared.AuthHandler {
     }
 
     public boolean isQRCodeItem(ItemStack itemStack) {
-        return itemStack != null && itemStack.getType() == Material.MAP && itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName() && itemStack.getItemMeta().getDisplayName().equals(ChatColor.GOLD + "QR Code");
+        if (itemStack == null) {
+            return false;
+        }
+
+        Material material = itemStack.getType();
+        boolean isMap = material == Material.MAP || material.name().equals("FILLED_MAP");
+        return isMap && itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName() && itemStack.getItemMeta().getDisplayName().equals(ChatColor.GOLD + "QR Code");
     }
 
 }

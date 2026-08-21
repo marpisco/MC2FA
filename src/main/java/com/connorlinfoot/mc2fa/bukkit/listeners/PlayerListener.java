@@ -89,7 +89,7 @@ public class PlayerListener implements Listener {
     public void onItemDrop(PlayerDropItemEvent event) {
         if (mc2FA.getAuthHandler().needsToAuthenticate(event.getPlayer().getUniqueId())) {
             event.setCancelled(true);
-        } else if (event.getItemDrop().getItemStack().getType() == Material.MAP && event.getItemDrop().getItemStack().hasItemMeta() && event.getItemDrop().getItemStack().getItemMeta().hasDisplayName() && event.getItemDrop().getItemStack().getItemMeta().getDisplayName().equals(ChatColor.GOLD + "QR Code")) {
+        } else if (mc2FA.getAuthHandler().isQRCodeItem(event.getItemDrop().getItemStack())) {
             event.setCancelled(true);
         }
     }
