@@ -1,8 +1,17 @@
 # MC2FA
+MC2FA is the classic ConnorLinfoot MC2FA, but with the Google QR Code URL fixed and some minor 1.16-related fixes.
+
+[![Release](https://github.com/marpisco/MC2FA/actions/workflows/release.yml/badge.svg)](https://github.com/marpisco/MC2FA/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/marpisco/MC2FA?display_name=tag)](https://github.com/marpisco/MC2FA/releases/latest)
+
 MC2FA is a **free** two-factor authentication plugin for Bukkit, Spigot & BungeeCord.
 
-## Development Build
-[![CircleCI](https://circleci.com/gh/ConnorLinfoot/MC2FA/tree/master.svg?style=svg)](https://api.connorlinfoot.com/v1/ci/artifact/MC2FA/latest/download)
+## Releases
+
+Download the latest JAR from the [GitHub Releases page](https://github.com/marpisco/MC2FA/releases/latest).
+Pushing a `vX.Y.Z` tag builds and publishes a release automatically.
+
+This fork is planned to stay close to the original project. Open a pull request and it will be reviewed for merging.
 
 ## Features
 - Designed to work out of the box. Just copy the plugin into your plugins folder and restart your server.
